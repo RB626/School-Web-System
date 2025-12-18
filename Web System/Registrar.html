@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Registrar Dashboard | School Portal</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root { --primary: #1E3A8A; --secondary: #f1f5ff; --soft: #f0f4ff; --card-bg: #fff; --text-muted: #6b7280; }
+    body { font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: var(--secondary); color: #1f2937; }
+    .sidebar { width: 250px; min-height: 100vh; background: #fff; border-right: 1px solid #eee; }
+    .sidebar .list-unstyled { padding-left: 0; margin: 0 12px; }
+    .brand { display:flex; gap:12px; align-items:center; padding:28px; }
+    .brand .logo { width:48px; height:48px; background:linear-gradient(135deg,#dff1ff,#cfe7ff); border-radius:10px; display:flex; align-items:center; justify-content:center; }
+    .nav-card { border-radius: 12px; padding: 12px 16px; margin-bottom: 8px; color: #243b7a; display: flex; gap: 8px; align-items: center; transition: all 0.3s; }
+    .nav-card.active { background: var(--soft); color: var(--primary); font-weight: 600; }
+    .nav-card:hover { background: #e9efff; color: var(--primary); transform: translateX(4px); }
+    .nav-card div, .nav-card span { line-height: 1.2;} 
+    .main { flex: 1; padding: 28px 32px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .profile-mini { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .avatar { width: 44px; height: 44px; border-radius: 50%; background: #dfefff; display: flex; align-items: center; justify-content: center; font-weight: 600; color: var(--primary); font-size: 16px; }
+    .welcome { font-size: 24px; font-weight: 700; color: var(--primary); }
+    .subtitle { color: var(--text-muted); font-size: 14px; }
+    .card-stat { border-radius: 16px; background: var(--card-bg); padding: 24px; border: none; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05); transition: transform 0.2s; }
+    .card-stat:hover { transform: translateY(-3px); }
+    .card-stat .h3 { font-size: 28px; margin-top: 8px; margin-bottom: 4px; color: #1e3a8a; }
+    .table-wrap { background: var(--card-bg); padding: 20px; border-radius: 16px; border: none; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05); }
+    table.table { border-radius: 12px; overflow: hidden; }
+    table thead { background: var(--soft); }
+    table th, table td { vertical-align: middle; padding: 14px 12px; }
+    footer.small { color: #9ca3af; font-size: 12px; margin-top: 28px; padding: 12px; text-align: center; }
+   .topbar-wrapper { background: #fff; padding: 20px 30px; border: 1px solid #e5e7eb; border-radius: 12px; margin-bottom: 20px;}
+  </style>
+
+</head>
+
+<body>
+  <div class="d-flex">
+    <aside class="sidebar d-flex flex-column">
+      <div class="brand">
+        <div class="logo">
+          <img src="Photos/SSU LOGO.webp" alt="SSU Logo" style="width:100%; height:100%; object-fit:contain;">
+        </div>
+        <div>
+          <div style="font-weight:700; color:var(--primary); font-size:18px;">SSU</div>
+        </div>
+      </div>
+
+      <nav class="px-3">
+        <ul class="list-unstyled">
+          <li class="mb-1"><a href="Registrar.html" class="nav-link active">
+              <div class="nav-card active">📊 Dashboard</div>
+            </a></li>
+          <li class="mb-1"><a href="StudentRecords.html" class="nav-link">
+              <div class="nav-card">🧾 Student Data</div>
+            </a></li>
+          <li class="mb-1"><a href="GradingSystem.html" class="nav-link">
+              <div class="nav-card">🎓 Grading System</div>
+            </a></li>
+          <li class="mb-1"><a href="Enrollments.html" class="nav-link">
+              <div class="nav-card">📝 Enrollments</div>
+            </a></li>
+          <li class="mb-1"><a href="RegistrarReports.html" class="nav-link">
+              <div class="nav-card">📈 Reports</div>
+            </a></li>
+        </ul>
+      </nav>
+
+      <div class="mt-auto p-3">
+        <footer class="small">© Samar State University</footer>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2 class="welcome" id="welcomeText">Welcome, —</h2>
+          <p class="subtitle" id="roleText">Registrar</p>
+        </div>
+
+        <div class="dropdown">
+          <div class="profile-mini dropdown-toggle" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false"
+            role="button">
+            <div class="avatar" id="miniAvatar">R</div>
+          </div>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+            <li><a class="dropdown-item" href="#">Edit Profile</a></li>
+            <li><a class="dropdown-item" href="#">Settings</a></li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li><a class="dropdown-item text-danger" href="#" id="logoutBtn">Log Out</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <section id="dashboardSection">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="card-stat">
+              <div class="text-muted">Total Students</div>
+              <div class="h3" id="totalStudents">—</div>
+              <div class="small text-muted">Currently enrolled</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card-stat">
+              <div class="text-muted">Pending Enrollments</div>
+              <div class="h3" id="pendingEnrollments">—</div>
+              <div class="small text-muted">Awaiting approval</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card-stat">
+              <div class="text-muted">Reports Generated</div>
+              <div class="h3" id="reportsGenerated">—</div>
+              <div class="small text-muted">This semester</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap mt-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">Recent Enrollment Requests</h5>
+          </div>
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead class="bg-light">
+                <tr>
+                  <th>ID Number</th>
+                  <th>Student Name</th>
+                  <th>Course</th>
+                  <th>Year Level</th>
+                  <th>Section</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="enrollmentsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="position-fixed top-0 end-0 p-3" style="z-index:1100;">
+
+    <div id="approveToast" class="toast align-items-center text-white bg-success border-0 fade" role="alert"
+      aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
+      <div class="d-flex">
+        <div class="toast-body" id="approveToastBody"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+          aria-label="Close"></button>
+      </div>
+    </div>
+
+    <div id="errorToast" class="toast align-items-center text-white bg-danger border-0 fade" role="alert"
+      aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
+      <div class="d-flex">
+        <div class="toast-body" id="errorToastBody"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+          aria-label="Close"></button>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, getDocs, collection, onSnapshot} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDZtGSfH-ugkWMeqtnrYy055cvugkJXbUM",
+      authDomain: "web-system-14f40.firebaseapp.com",
+      projectId: "web-system-14f40",
+      storageBucket: "web-system-14f40.appspot.com",
+      messagingSenderId: "537923893771",
+      appId: "1:537923893771:web:02d7b91c2a85c6ad8ba50e"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const welcomeText = document.getElementById("welcomeText");
+    const roleText = document.getElementById("roleText");
+    const miniAvatar = document.getElementById("miniAvatar");
+    const enrollmentsTableBody = document.getElementById("enrollmentsTableBody");
+    const totalStudentsEl = document.getElementById("totalStudents");
+    const pendingEnrollmentsEl = document.getElementById("pendingEnrollments");
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) return (window.location.href = "index.html");
+
+      const userRef = doc(db, "users", user.uid);
+      const snap = await getDoc(userRef);
+
+      let name = "Registrar", role = "Registrar";
+
+      if (snap.exists()) {
+        name = snap.data().name || name;
+        role = snap.data().role || role;
+      } else {
+        await setDoc(userRef, { name, email: user.email, role });
+      }
+
+      welcomeText.textContent = `Welcome, ${name}`;
+      roleText.textContent = role;
+      miniAvatar.textContent = name.charAt(0).toUpperCase();
+
+      const enrollmentsCol = collection(db, "enrollments");
+
+      onSnapshot(enrollmentsCol, snapshot => {
+        let enrollments = [];
+        snapshot.forEach(doc => enrollments.push({ id: doc.id, ...doc.data() }));
+
+        enrollments.sort((a, b) => {
+          const course = (a.course || "").localeCompare(b.course || "");
+          if (course !== 0) return course;
+
+          const yearA = parseInt(String(a.yearLevel).replace(/\D/g, "")) || 0;
+          const yearB = parseInt(String(b.yearLevel).replace(/\D/g, "")) || 0;
+          if (yearA !== yearB) return yearA - yearB;
+
+          const section = (a.section || "").localeCompare(b.section || "");
+          if (section !== 0) return section;
+
+          return (a.name || "").localeCompare(b.name || "");
+        });
+
+        const pending = enrollments.filter(e => e.status === "Pending");
+
+        enrollmentsTableBody.innerHTML = pending.map(e => `
+        <tr id="row-${e.id}">
+          <td>${e.idNumber || "—"}</td>
+          <td>${e.name || "—"}</td>
+          <td>${e.course || "—"}</td>
+          <td>${e.yearLevel || "—"}</td>
+          <td>${e.section || "—"}</td>
+          <td><span class="badge bg-warning text-dark">Pending</span></td>
+          <td>
+            <button class="btn btn-sm btn-success approve-btn" data-id="${e.id}">
+              Approve
+            </button>
+          </td>
+        </tr>
+      `).join("");
+
+        pendingEnrollmentsEl.textContent = pending.length;
+      });
+
+      const studentRecordsCol = collection(db, "studentRecords");
+
+      onSnapshot(studentRecordsCol, snapshot => {
+        const activeStudents = snapshot.docs.filter(doc => {
+          const data = doc.data();
+          return data.status === "Active" && !data.isDeleted;
+        });
+
+        totalStudentsEl.textContent = activeStudents.length;
+      });
+    });
+
+    async function hasPaidEnrollmentFee(idNumber) {
+      const paymentsCol = collection(db, "payments");
+      const snap = await getDocs(paymentsCol);
+
+      return snap.docs.some(doc => {
+        const p = doc.data();
+        return (
+          p.studentId == idNumber &&
+          p.type === "Enrollment Fee" &&
+          p.status === "Paid"
+        );
+      });
+    }
+
+    document.addEventListener("click", async (e) => {
+      if (!e.target.classList.contains("approve-btn")) return;
+
+      const id = e.target.dataset.id;
+      const ref = doc(db, "enrollments", id);
+      const snap = await getDoc(ref);
+
+      if (!snap.exists()) return;
+
+      const data = snap.data();
+
+      const paid = await hasPaidEnrollmentFee(data.idNumber);
+
+      if (!paid) {
+        document.getElementById("errorToastBody").innerText =
+          `${data.name} - Enrollment fee not paid.`;
+
+        const toast = new bootstrap.Toast(document.getElementById("errorToast"));
+        toast.show();
+        return;
+      }
+
+      const row = document.getElementById(`row-${id}`);
+      if (row) {
+        row.style.transition = "0.3s";
+        row.style.opacity = "0";
+        setTimeout(() => row.remove(), 300);
+      }
+
+      await setDoc(ref, { ...data, status: "Approved" }, { merge: true });
+
+      await setDoc(doc(db, "studentRecords", id), {
+        idNumber: data.idNumber,
+        name: data.name,
+        course: data.course,
+        yearLevel: data.yearLevel,
+        section: data.section,
+        status: "Active"
+      });
+
+      document.getElementById("approveToastBody").innerText =
+        `${data.name} has been approved.`;
+
+      new bootstrap.Toast(document.getElementById("approveToast")).show();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await signOut(auth);
+      window.location.href = "index.html";
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

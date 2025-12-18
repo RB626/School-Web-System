@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Students | School Portal</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+  :root { --primary: #1E3A8A; --secondary: #f1f5ff; --soft: #f0f4ff; --card-bg: #fff; --text-muted: #6b7280; }
+  body { font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: var(--secondary); color: #1f2937; }
+  .sidebar { width: 250px; min-height: 100vh; background: #fff; border-right: 1px solid #eee; }
+  .sidebar .list-unstyled { padding-left: 0; margin: 0 12px; }
+
+  .brand { display:flex; gap:12px; align-items:center; padding:28px; }
+  .brand .logo { width:48px; height:48px; background:linear-gradient(135deg,#dff1ff,#cfe7ff); border-radius:10px; display:flex; align-items:center; justify-content:center; }
+
+  .nav-card { border-radius: 12px; padding: 14px 18px; margin-bottom: 8px; color: #243b7a; display: flex; gap: 14px; align-items: center; transition: all 0.3s; }
+  .nav-card.active { background: var(--soft); color: var(--primary); font-weight: 600; }
+  .nav-card:hover { background: #e9efff; color: var(--primary); transform: translateX(4px); }
+    
+  .welcome { font-size: 24px; font-weight: 700; color: var(--primary); }
+  .subtitle { color: var(--text-muted); font-size: 14px; }
+
+  .main { flex: 1; padding: 28px 32px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0px; }
+  .profile-mini { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .avatar { width: 44px; height: 44px; border-radius: 50%; background: #dfefff; display: flex; align-items: center; justify-content: center; font-weight: 600; color: var(--primary); font-size: 16px; }
+
+  .card-stat { border-radius: 16px; background: var(--card-bg); padding: 24px; border: none; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05); transition: transform 0.2s; }
+  .card-stat:hover { transform: translateY(-3px); }
+  footer.small { color: #9ca3af; font-size: 12px; margin-top: 28px; padding: 12px; text-align: center; }
+</style>
+
+</head>
+
+<body>
+  <div class="d-flex">
+    <aside class="sidebar d-flex flex-column">
+      <div class="brand mb-3">
+        <div class="logo">
+          <img src="Photos/SSU LOGO.webp" alt="SSU Logo" style="width: 100%; height: 100%; object-fit: contain;">
+        </div>
+        <div style="font-weight:700; color:var(--primary); font-size:18px;">SSU</div>
+      </div>
+
+      <nav class="px-3">
+        <ul class="list-unstyled">
+          <li class="mb-1"><a href="Teacher.html" class="nav-link" data-section="dashboard">
+              <div class="nav-card"><span class="fs-5">📊</span> Dashboard</div>
+            </a></li>
+          <li class="mb-1"><a href="students.html" class="nav-link active" data-section="students">
+              <div class="nav-card active"><span class="fs-5">👥</span> Students</div>
+            </a></li>
+          <li class="mb-1"><a href="grades.html" class="nav-link" data-section="grades">
+              <div class="nav-card"><span class="fs-5">🎓</span> Grades</div>
+            </a></li>
+          <li class="mb-1"><a href="schedule.html" class="nav-link" data-section="schedule">
+              <div class="nav-card"><span class="fs-5">📅</span> Schedule</div>
+            </a></li>
+          <li class="mb-1"><a href="Reports.html" class="nav-link" data-section="reports">
+              <div class="nav-card"><span class="fs-5">📄</span> Reports</div>
+            </a></li>
+        </ul>
+      </nav>
+
+      <div class="mt-auto p-3">
+        <footer class="small">© Samar State University</footer>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar d-flex justify-content-between align-items-center">
+        <div>
+          <h2 class="welcome" id="welcomeText">Welcome, Teacher</h2>
+          <p class="subtitle">Teacher</p>
+        </div>
+
+        <div class="dropdown">
+          <div class="profile-mini dropdown-toggle" id="profileDropdown" data-bs-toggle="dropdown">
+            <div class="avatar" id="miniAvatar">?</div>
+          </div>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+            <li><a class="dropdown-item" href="#" id="editProfileBtn">Edit Profile</a></li>
+            <li><a class="dropdown-item" href="#" id="settingsBtn">Settings</a></li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li><a class="dropdown-item text-danger" href="#" id="logoutBtn">Log Out</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <section id="studentsSection">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+          <h5 class="fw-semibold text-primary">My Students</h5>
+          <div class="d-flex align-items-center gap-2">
+            <input type="text" id="searchStudent" class="form-control form-control-sm" placeholder="Search name..."
+              style="width: 200px;">
+            <button id="addStudentBtn" class="btn btn-primary btn-sm">+ Add Student</button>
+            <button id="deleteAllBtn" class="btn btn-danger btn-sm">- Delete All Student</button>
+          </div>
+        </div>
+
+        <div class="card shadow-sm mb-4" id="studentForm" style="display: none;">
+          <div class="card-header bg-primary text-white fw-bold">Add New Student</div>
+          <div class="card-body">
+            <form id="newStudentForm">
+              <div class="row g-3">
+                <div class="col-md-4 form-floating">
+                  <input type="text" id="studentIdNumber" class="form-control" placeholder="ID Number" required>
+                  <label for="studentIdNumber">ID Number</label>
+                </div>
+                <div class="col-md-4 form-floating">
+                  <input type="text" id="studentName" class="form-control" placeholder="Student Name" required readonly>
+                  <label for="studentName">Student Name</label>
+                </div>
+                <div class="col-md-4 form-floating">
+                  <input type="text" id="studentCourse" class="form-control" placeholder="Course" required readonly>
+                  <label for="studentCourse">Course</label>
+                </div>
+                <div class="col-md-4 form-floating">
+                  <input type="text" id="studentYear" class="form-control" placeholder="Year Level" required readonly>
+                  <label for="studentYear">Year Level</label>
+                </div>
+                <div class="col-md-4 form-floating">
+                  <input type="text" id="studentSection" class="form-control" placeholder="Section" required readonly>
+                  <label for="studentSection">Section</label>
+                </div>
+                <div class="col-md-4 form-floating">
+                  <input type="text" id="studentSubject" class="form-control" placeholder="Subject" required>
+                  <label for="studentSubject">Subject</label>
+                </div>
+              </div>
+              <div class="mt-3 d-flex justify-content-end gap-2">
+                <button type="button" id="backStudentBtn" class="btn btn-secondary px-4">Back</button>
+                <button type="submit" class="btn btn-success px-4">Save Student</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="row g-3" id="studentsList"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal fade" id="confirmAddModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-sm rounded-4">
+        <div class="modal-header bg-primary text-white rounded-top-4">
+          <h5 class="modal-title">Confirm Add Student</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">Are you sure you want to add this student?</div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button id="confirmAddBtn" class="btn btn-primary">Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1080;">
+    <div id="addStudentToast" class="toast align-items-center text-white bg-success border-0 shadow-lg" role="alert"
+      aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body fw-semibold">✅ Student added successfully!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+    <div id="deleteStudentToast" class="toast align-items-center text-white bg-success border-0 shadow-lg" role="alert"
+      aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body fw-semibold">✅ Student deleted successfully!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="confirmDeleteModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-sm rounded-4">
+        <div class="modal-header bg-danger text-white rounded-top-4">
+          <h5 class="modal-title">Delete All Students</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="fw-semibold">Are you sure you want to delete <strong>all your students</strong>? This action cannot
+            be undone.</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button id="confirmDeleteBtn" class="btn btn-danger">Delete All</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc, collection, addDoc, query, where, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const firebaseConfig = {
+        apiKey: "AIzaSyDZtGSfH-ugkWMeqtnrYy055cvugkJXbUM",
+        authDomain: "web-system-14f40.firebaseapp.com",
+        projectId: "web-system-14f40",
+        storageBucket: "web-system-14f40.appspot.com",
+        messagingSenderId: "537923893771",
+        appId: "1:537923893771:web:02d7b91c2a85c6ad8ba50e"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+
+      const studentIdInput = document.getElementById("studentIdNumber");
+      const studentNameInput = document.getElementById("studentName");
+      const studentCourseInput = document.getElementById("studentCourse");
+      const studentYearInput = document.getElementById("studentYear");
+      const studentSectionInput = document.getElementById("studentSection");
+
+      const studentsList = document.getElementById("studentsList");
+      const studentForm = document.getElementById("studentForm");
+      const addStudentBtn = document.getElementById("addStudentBtn");
+      const deleteAllBtn = document.getElementById("deleteAllBtn");
+
+      const confirmAddModal = new bootstrap.Modal(document.getElementById("confirmAddModal"));
+      const confirmDeleteModal = new bootstrap.Modal(document.getElementById("confirmDeleteModal"));
+
+      const addStudentToast = new bootstrap.Toast(document.getElementById("addStudentToast"));
+      const deleteStudentToast = new bootstrap.Toast(document.getElementById("deleteStudentToast"));
+
+      let currentUserId = null;
+      let newStudentData = {};
+
+      studentIdInput?.addEventListener("input", async () => {
+        const idNumber = studentIdInput.value.trim();
+        if (!idNumber) return studentNameInput.value = studentCourseInput.value = studentYearInput.value = studentSectionInput.value = "";
+
+        const q = query(collection(db, "studentRecords"), where("idNumber", "==", idNumber));
+        const snap = await getDocs(q);
+        if (!snap.empty) {
+          const data = snap.docs[0].data();
+          studentNameInput.value = data.name || "";
+          studentCourseInput.value = data.course || "";
+          studentYearInput.value = data.yearLevel || "";
+          studentSectionInput.value = data.section || "";
+        } else {
+          studentNameInput.value = studentCourseInput.value = studentYearInput.value = studentSectionInput.value = "";
+        }
+      });
+
+      onAuthStateChanged(auth, async (user) => {
+        if (!user) return window.location.href = "index.html";
+        currentUserId = user.uid;
+
+        const userSnap = await getDoc(doc(db, "users", currentUserId));
+        const teacherName = userSnap.exists() ? userSnap.data().name || "Teacher" : "Teacher";
+
+        document.getElementById("welcomeText").textContent = `Welcome, ${teacherName}`;
+        document.getElementById("miniAvatar").textContent = teacherName.charAt(0).toUpperCase();
+        window.teacherName = teacherName;
+
+        await loadStudents();
+      });
+
+      async function loadStudents() {
+        studentsList.innerHTML = "";
+        const q = query(collection(db, "students"), where("teacherId", "==", currentUserId));
+        const snap = await getDocs(q);
+        if (snap.empty) return studentsList.innerHTML = "<p class='text-muted'>No students found.</p>";
+
+        snap.docs.sort((a, b) => (a.data().name || "").localeCompare(b.data().name || ""))
+          .forEach(docSnap => {
+            const s = docSnap.data();
+            studentsList.insertAdjacentHTML("beforeend", `
+            <div class="col-md-4">
+              <div class="card-stat position-relative p-3">
+                <h6 class="fw-bold">${s.name}</h6>
+                <p class="m-0 text-muted">Course: ${s.course}</p>
+                <p class="m-0 text-muted">Year Level: ${s.yearLevel}</p>
+                <p class="m-0 text-muted">Section: ${s.section}</p>
+                <p class="m-0 text-muted">Subject: ${s.subject}</p>
+              </div>
+            </div>`);
+          });
+      }
+
+      addStudentBtn.addEventListener("click", () => {
+        studentForm.style.display = studentForm.style.display === "none" ? "block" : "none";
+      });
+
+      document.getElementById("backStudentBtn").addEventListener("click", () => {
+        studentForm.style.display = "none";
+        document.getElementById("newStudentForm").reset();
+      });
+
+      document.getElementById("newStudentForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        newStudentData = {
+          idNumber: studentIdInput.value.trim(),
+          name: studentNameInput.value.trim(),
+          course: studentCourseInput.value.trim(),
+          yearLevel: studentYearInput.value.trim(),
+          section: studentSectionInput.value.trim(),
+          subject: document.getElementById("studentSubject").value.trim(),
+          teacherId: currentUserId
+        };
+        confirmAddModal.show();
+      });
+
+      document.getElementById("confirmAddBtn").addEventListener("click", async () => {
+        if (newStudentData?.name) {
+          await addDoc(collection(db, "students"), newStudentData);
+          confirmAddModal.hide();
+          document.getElementById("newStudentForm").reset();
+          studentForm.style.display = "none";
+          await loadStudents();
+          addStudentToast.show();
+        } else confirmAddModal.hide();
+      });
+
+      deleteAllBtn.addEventListener("click", async () => {
+        confirmDeleteModal.show();
+      });
+
+      document.getElementById("confirmDeleteBtn").addEventListener("click", async () => {
+        const snap = await getDocs(query(collection(db, "students"), where("teacherId", "==", currentUserId)));
+        if (snap.empty) {
+          confirmDeleteModal.hide();
+          return;
+        }
+
+        const promises = snap.docs.map(docSnap => deleteDoc(docSnap.ref));
+        await Promise.all(promises);
+
+        confirmDeleteModal.hide();
+        await loadStudents();
+        new bootstrap.Toast(document.getElementById("deleteStudentToast")).show();
+      });
+
+      document.getElementById("searchStudent").addEventListener("input", async () => {
+        const searchValue = document.getElementById("searchStudent").value.toLowerCase();
+
+        const q = query(collection(db, "students"), where("teacherId", "==", currentUserId));
+        const snap = await getDocs(q);
+
+        let filtered = snap.docs
+          .map(doc => doc.data())
+          .filter(s => s.name.toLowerCase().includes(searchValue));
+
+        studentsList.innerHTML = "";
+
+        if (filtered.length === 0) {
+          studentsList.innerHTML = "<p class='text-muted'>No matching students.</p>";
+          return;
+        }
+
+        filtered.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+
+        filtered.forEach(s => {
+          studentsList.insertAdjacentHTML("beforeend", `
+      <div class="col-md-4">
+        <div class="card-stat position-relative p-3">
+          <h6 class="fw-bold">${s.name}</h6>
+          <p class="m-0 text-muted">Course: ${s.course}</p>
+          <p class="m-0 text-muted">Year Level: ${s.yearLevel}</p>
+          <p class="m-0 text-muted">Section: ${s.section}</p>
+          <p class="m-0 text-muted">Subject: ${s.subject}</p>
+        </div>
+      </div>
+    `);
+        });
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", async () => {
+        await signOut(auth);
+        window.location.href = "index.html";
+      });
+
+    });
+  </script>
+</body>
+
+</html>

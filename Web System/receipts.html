@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Receipts | School Portal</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root { --primary: #1E3A8A; --secondary: #f1f5ff; --soft: #f0f4ff; --card-bg: #fff; --text-muted: #6b7280; }
+     body { font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: var(--secondary); color: #1f2937; }
+    .sidebar { width: 250px; min-height: 100vh; background: #fff; border-right: 1px solid #eee; }
+    .brand { display: flex; gap: 12px; align-items: center; padding: 28px; }
+    .brand .logo { width: 48px; height: 48px; background: linear-gradient(135deg, #dff1ff, #cfe7ff); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    .nav-card { border-radius: 12px; padding: 14px 18px; margin-bottom: 8px; color: #243b7a; display: flex; gap: 14px; align-items: center; transition: all 0.3s; }
+    .nav-card.active { background: var(--soft); color: var(--primary); font-weight: 600; }
+    .nav-card:hover { background: #e9efff; color: var(--primary); transform: translateX(4px); }
+    .main { flex: 1; padding: 28px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 22px; }
+    .profile-mini { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .avatar { width: 44px; height: 44px; border-radius: 50%; background: #dfefff; display: flex; align-items: center; justify-content: center; font-weight: 600; color: var(--primary); font-size: 16px; }
+    .welcome { font-size: 22px; font-weight: 700; color: var(--primary); }
+    .subtitle { color: #6b7280; font-size: 13px; }
+    .table-card { background: #fff; border-radius: 16px; border: 1px solid #eef3fb; padding: 24px; min-height: 400px; }
+    .status-badge { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+    .status-paid { background: #d1fae5; color: #065f46; }
+    .sidebar .list-unstyled { padding-left: 0; margin: 0 12px; }
+    .sidebar .nav-item a { color: #243b7a; display: block; padding: 10px 12px; border-radius: 8px; text-decoration: none; }
+    footer.small { color: #9ca3af; font-size: 12px; margin-top: 28px; padding: 12px; text-align: center; }
+  </style>
+
+
+</head>
+
+<body>
+  <div class="d-flex">
+    <aside class="sidebar d-flex flex-column">
+      <div class="brand">
+        <div class="logo">
+          <img src="Photos/SSU LOGO.webp" alt="SSU Logo" style="width:100%; height:100%; object-fit:contain;">
+        </div>
+        <div>
+          <div style="font-weight:700; color:var(--primary); font-size:18px;">SSU</div>
+        </div>
+      </div>
+
+      <nav class="px-3">
+        <ul class="list-unstyled">
+          <li class="mb-1"><a href="cashier.html" class="nav-link">
+              <div class="nav-card">💰 Dashboard</div>
+            </a></li>
+          <li class="mb-1"><a href="payments.html" class="nav-link">
+              <div class="nav-card">🧾 Payments</div>
+            </a></li>
+          <li class="mb-1"><a href="receipts.html" class="nav-link active">
+              <div class="nav-card active">📄 Receipts</div>
+            </a></li>
+          <li class="mb-1"><a href="CashierReports.html" class="nav-link">
+              <div class="nav-card">📑 Reports</div>
+            </a></li>
+          <li class="mb-1"><a href="CashierSettings.html" class="nav-link">
+              <div class="nav-card">⚙️ Settings</div>
+            </a></li>
+        </ul>
+      </nav>
+
+      <div class="mt-auto p-3">
+        <footer class="small">© Samar State University</footer>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2 class="welcome" id="welcomeText">Welcome, —</h2>
+          <p class="subtitle" id="roleText">Cashier</p>
+        </div>
+
+        <div class="dropdown">
+          <div class="profile-mini dropdown-toggle" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false"
+            role="button">
+            <div class="avatar" id="miniAvatar">C</div>
+          </div>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+            <li><a class="dropdown-item" href="#">Edit Profile</a></li>
+            <li><a class="dropdown-item" href="#">Settings</a></li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li><a class="dropdown-item text-danger" href="#" id="logoutBtn">Log Out</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <section>
+        <div class="mb-3">
+          <h5 class="mb-0" style="color: #333;">Receipt Management</h5>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <input type="text" id="unifiedFilterInput" class="form-control"
+              placeholder="Search by ID Number, Student Name, or Date (YYYY-MM-DD)">
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle" id="receiptsTable">
+            <thead class="table-light">
+              <tr>
+                <th>ID Number</th>
+                <th>Student</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th class="text-center">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="receiptsTableBody"></tbody>
+          </table>
+        </div>
+  </div>
+  </section>
+  </main>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
+    import { getFirestore, collection, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDZtGSfH-ugkWMeqtnrYy055cvugkJXbUM",
+      authDomain: "web-system-14f40.firebaseapp.com",
+      projectId: "web-system-14f40",
+      storageBucket: "web-system-14f40.appspot.com",
+      messagingSenderId: "537923893771",
+      appId: "1:537923893771:web:02d7b91c2a85c6ad8ba50e"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const welcomeText = document.getElementById("welcomeText");
+    const roleText = document.getElementById("roleText");
+    const miniAvatar = document.getElementById("miniAvatar");
+    const receiptsTableBody = document.getElementById("receiptsTableBody");
+    const unifiedFilterInput = document.getElementById("unifiedFilterInput");
+
+    let allPayments = [];
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) window.location.href = "index.html";
+
+      const snap = await getDoc(doc(db, "users", user.uid));
+      const name = snap.exists() ? snap.data().name : "Cashier";
+      const role = snap.exists() ? snap.data().role : "Cashier";
+
+      welcomeText.textContent = `Welcome, ${name}`;
+      roleText.textContent = role;
+      miniAvatar.textContent = name.charAt(0).toUpperCase();
+    });
+
+    async function loadPayments() {
+      const snap = await getDocs(collection(db, "payments"));
+      allPayments = snap.docs.map(doc => doc.data());
+      renderTable(allPayments);
+    }
+
+    function renderTable(payments) {
+      if (payments.length === 0) {
+        receiptsTableBody.innerHTML = `<tr><td colspan="7" class="text-center text-muted">No payments found.</td></tr>`;
+        return;
+      }
+
+      receiptsTableBody.innerHTML = payments.map((p, index) => `
+    <tr>
+      <td>${p.studentId}</td>
+      <td>${p.studentName}</td>
+      <td>${p.type}</td>
+      <td>₱${Number(p.amount).toLocaleString()}</td>
+      <td>${p.date}</td>
+      <td><span class="status-badge status-paid">Paid</span></td>
+      <td class="text-center">
+        <button class="btn btn-primary btn-sm print-btn" data-index="${index}">🖨️ Print</button>
+      </td>
+    </tr>
+  `).join('');
+
+      document.querySelectorAll(".print-btn").forEach(btn => {
+        btn.addEventListener("click", () => printReceipt(payments[btn.dataset.index]));
+      });
+    }
+
+    function printReceipt(payment) {
+      const receiptHtml = `
+    <div style="font-family: Arial, sans-serif; width: 280px; padding: 20px; border: 1px dashed #333;">
+      <h2 style="text-align:center; font-size:18px; margin-bottom:10px;">SSU Payment Receipt</h2>
+      <p><strong>Receipt #: </strong>${payment.paymentId}</p>
+      <p><strong>Student: </strong>${payment.studentName}</p>
+      <p><strong>ID: </strong>${payment.studentId}</p>
+      <p><strong>Payment Type: </strong>${payment.type}</p>
+      <p><strong>Amount: </strong>₱${Number(payment.amount).toLocaleString()}</p>
+      <p><strong>Date: </strong>${payment.date}</p>
+      <hr style="border-top: 1px dashed #333;">
+      <p style="text-align:center; margin-top:10px;">Thank you for your payment!</p>
+    </div>
+  `;
+      const printWindow = window.open('', '', 'width=300,height=400');
+      printWindow.document.write(receiptHtml);
+      printWindow.document.close();
+      printWindow.focus();
+      printWindow.print();
+      printWindow.close();
+    }
+
+    function filterPayments() {
+      const searchTerm = unifiedFilterInput.value.toLowerCase().trim();
+
+      if (!searchTerm) {
+        renderTable(allPayments);
+        return;
+      }
+
+      const filtered = allPayments.filter(p => {
+        const idMatch = (p.studentId || '').toLowerCase().includes(searchTerm);
+        const nameMatch = (p.studentName || '').toLowerCase().includes(searchTerm);
+        const dateMatch = (p.date || '').includes(searchTerm);
+
+        return idMatch || nameMatch || dateMatch;
+      });
+
+      renderTable(filtered);
+    }
+
+    unifiedFilterInput.addEventListener("input", filterPayments);
+
+    loadPayments();
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await signOut(auth);
+      window.location.href = "index.html";
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Settings | School Portal</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+  :root { --primary:#1E3A8A; --secondary:#f1f5ff; --soft:#f0f4ff; --card-bg:#fff; --text-muted:#6b7280; }
+  body { font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Arial; background:var(--secondary); color:#1f2937; }
+
+  .sidebar { width:250px; min-height:100vh; background:#fff; border-right:1px solid #eee; }
+  .sidebar .list-unstyled { padding-left:0; margin:0 12px; }
+  .sidebar .nav-item a { color:#243b7a; display:block; padding:10px 12px; border-radius:8px; text-decoration:none; }
+
+  .nav-card { border-radius:12px; padding:14px 18px; margin-bottom:8px; color:#243b7a; display:flex; gap:14px; align-items:center; transition:.3s; }
+  .nav-card.active { background:var(--soft); color:var(--primary); font-weight:600; }
+  .nav-card:hover { background:#e9efff; color:var(--primary); transform:translateX(4px); }
+
+  .brand { display:flex; gap:12px; align-items:center; padding:28px; }
+  .brand .logo { width:48px; height:48px; background:linear-gradient(135deg,#dff1ff,#cfe7ff); border-radius:10px; display:flex; align-items:center; justify-content:center; }
+
+  .main { flex: 1; padding: 28px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 22px; }
+
+  .profile-mini { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .avatar { width: 44px; height: 44px; border-radius: 50%; background: #dfefff; display: flex; align-items: center; justify-content: center; font-weight: 600; color: var(--primary); font-size: 16px; }
+
+  .welcome { font-size: 22px; font-weight: 700; color: var(--primary); }
+  .subtitle { color: #6b7280; font-size: 13px; }
+
+  .settings-card { background:#fff; border-radius:18px; border:1px solid #e6eaf3; padding:28px; box-shadow:0 6px 14px rgba(0,0,0,0.05); }
+  .settings-card h6 { font-weight:700; color:#1f2937; margin-bottom:18px; font-size:18px; }
+
+  .fee-label { font-weight:600; color:#6b7280; margin-bottom:6px; font-size:14px; }
+  .fee-input { background:#f9fafb; border:1px solid #d1d5db; border-radius:10px; padding:12px 14px; width:100%; font-size:15px; font-weight:500; }
+  .fee-input:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(59,85,201,0.15); }
+
+  .save-btn { background:var(--primary); padding:12px 28px; border-radius:10px; font-size:15px; font-weight:500; border:none; transition:.25s; }
+  .save-btn:hover { background:#152a6d; transform:translateY(-2px); }
+
+  footer.small { color:#9ca3af; font-size:12px; text-align:center; margin-top:28px; padding:12px; }
+</style>
+
+
+</head>
+
+<body>
+  <div class="d-flex">
+    <aside class="sidebar d-flex flex-column">
+      <div class="brand">
+        <div class="logo">
+          <img src="Photos/SSU LOGO.webp" alt="SSU Logo" style="width:100%; height:100%; object-fit:contain;">
+        </div>
+        <div>
+          <div style="font-weight:700; color:var(--primary); font-size:18px;">SSU</div>
+        </div>
+      </div>
+
+      <nav class="px-3">
+        <ul class="list-unstyled">
+          <li class="mb-1"><a href="cashier.html" class="nav-link">
+              <div class="nav-card">💰 Dashboard</div>
+            </a></li>
+          <li class="mb-1"><a href="payments.html" class="nav-link">
+              <div class="nav-card">🧾 Payments</div>
+            </a></li>
+          <li class="mb-1"><a href="receipts.html" class="nav-link">
+              <div class="nav-card">📄 Receipts</div>
+            </a></li>
+          <li class="mb-1"><a href="CashierReports.html" class="nav-link">
+              <div class="nav-card">📑 Reports</div>
+            </a></li>
+          <li class="mb-1"><a href="CashierSettings.html" class="nav-link active">
+              <div class="nav-card active">⚙️ Settings</div>
+            </a></li>
+        </ul>
+      </nav>
+
+      <div class="mt-auto p-3">
+        <footer class="small">© Samar State University</footer>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2 class="welcome" id="welcomeText">Welcome, —</h2>
+          <p class="subtitle" id="roleText">Cashier</p>
+        </div>
+
+        <div class="dropdown">
+          <div class="profile-mini dropdown-toggle" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false"
+            role="button">
+            <div class="avatar" id="miniAvatar">C</div>
+          </div>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+            <li><a class="dropdown-item" href="#">Edit Profile</a></li>
+            <li><a class="dropdown-item" href="#">Settings</a></li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li><a class="dropdown-item text-danger" href="#" id="logoutBtn">Log Out</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <section>
+        <div class="mb-4">
+          <h5 class="mb-0" style="color: #333;">Payment Settings</h5>
+        </div>
+
+        <div class="settings-card shadow-sm">
+          <h6 style="font-weight: 600; color: #1f2937;">Fee Configuration</h6>
+
+          <div class="fee-section">
+            <label for="tuitionFee" class="fee-label">Card</label>
+            <input type="number" id="tuitionFee" class="fee-input" value="15" readonly>
+          </div>
+
+          <div class="fee-section">
+            <label for="labFee" class="fee-label">Enrollment Form</label>
+            <input type="number" id="labFee" class="fee-input" value="15" readonly>
+          </div>
+
+          <div class="fee-section">
+            <label for="libraryFee" class="fee-label">Test Booklet</label>
+            <input type="number" id="libraryFee" class="fee-input" value="120" readonly>
+          </div>
+
+          <div class="fee-section">
+           <label for="enrollmentFee" class="fee-label">Enrollment Fee</label>
+           <input type="number" id="enrollmentFee" class="fee-input" value="200" readonly>
+          </div>
+
+          <button class="btn btn-primary save-btn mt-3">Edit Settings</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDZtGSfH-ugkWMeqtnrYy055cvugkJXbUM",
+  authDomain: "web-system-14f40.firebaseapp.com",
+  projectId: "web-system-14f40",
+  storageBucket: "web-system-14f40.appspot.com",
+  messagingSenderId: "537923893771",
+  appId: "1:537923893771:web:02d7b91c2a85c6ad8ba50e"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const welcomeText = document.getElementById("welcomeText");
+const roleText = document.getElementById("roleText");
+const miniAvatar = document.getElementById("miniAvatar");
+
+const settingsRef = doc(db, "system_settings", "fees");
+
+const cardInput = document.getElementById("tuitionFee");
+const formInput = document.getElementById("labFee");
+const bookletInput = document.getElementById("libraryFee");
+const enrollFeeInput = document.getElementById("enrollmentFee");
+
+const saveBtn = document.querySelector(".save-btn");
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    window.location.href = "index.html";
+    return;
+  }
+
+  const userRef = doc(db, "users", user.uid);
+  const snap = await getDoc(userRef);
+
+  let name = "Cashier", role = "Cashier";
+  if (snap.exists()) {
+    name = snap.data().name || name;
+    role = snap.data().role || role;
+  }
+
+  welcomeText.textContent = `Welcome, ${name}`;
+  roleText.textContent = role;
+  miniAvatar.textContent = name.charAt(0).toUpperCase();
+});
+
+async function loadFees() {
+  try {
+    const snap = await getDoc(settingsRef);
+
+    if (snap.exists()) {
+      const data = snap.data();
+
+      cardInput.value = data.Card || 15;
+      formInput.value = data.EnrollmentForm || 15;
+      bookletInput.value = data.TestBooklet || 120;
+      enrollFeeInput.value = data.EnrollmentFee || 200;
+    } else {
+      await setDoc(settingsRef, {
+        Card: 15,
+        EnrollmentForm: 15,
+        TestBooklet: 120,
+        EnrollmentFee: 0,
+      });
+    }
+
+  } catch (error) {
+    console.error("Error loading settings:", error);
+    alert("Failed to load fee settings.");
+  }
+}
+
+
+loadFees();
+
+saveBtn.addEventListener("click", async () => {
+  if (cardInput.hasAttribute("readonly")) {
+    cardInput.removeAttribute("readonly");
+    formInput.removeAttribute("readonly");
+    bookletInput.removeAttribute("readonly");
+    enrollFeeInput.removeAttribute("readonly");
+
+    saveBtn.textContent = "Save Changes";
+    saveBtn.classList.remove("btn-primary");
+    saveBtn.classList.add("btn-success");
+    return;
+  }
+
+  try {
+    await setDoc(settingsRef, {
+      Card: Number(cardInput.value),
+      EnrollmentForm: Number(formInput.value),
+      TestBooklet: Number(bookletInput.value),
+      EnrollmentFee: Number(enrollFeeInput.value),
+    }, { merge: true });
+
+    cardInput.setAttribute("readonly", true);
+    formInput.setAttribute("readonly", true);
+    bookletInput.setAttribute("readonly", true);
+    enrollFeeInput.setAttribute("readonly", true);
+
+    saveBtn.textContent = "Settings Saved!";
+    saveBtn.classList.remove("btn-success");
+    saveBtn.classList.add("btn-primary");
+
+    setTimeout(() => { saveBtn.textContent = "Edit Settings"; }, 1500);
+
+  } catch (error) {
+    console.error("Error saving fees:", error);
+    alert("Failed to save settings.");
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  await signOut(auth);
+  window.location.href = "index.html";
+});
+
+</script>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Reports | School Portal</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root { --primary: #1E3A8A; --secondary: #f1f5ff; --soft: #f0f4ff; --card-bg: #fff; --text-muted: #6b7280; }
+        body { font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: var(--secondary); color: #1f2937; }
+        .sidebar { width: 250px; min-height: 100vh; background: #fff; border-right: 1px solid #eee; }
+        .sidebar .list-unstyled { padding-left: 0; margin: 0 12px; }
+        .brand { display:flex; gap:12px; align-items:center; padding:28px; }
+        .brand .logo { width:48px; height:48px; background:linear-gradient(135deg,#dff1ff,#cfe7ff); border-radius:10px; display:flex; align-items:center; justify-content:center; }
+        .nav-card { border-radius: 12px; padding: 12px 16px; margin-bottom: 8px; color: #243b7a; display: flex; gap: 8px; align-items: center; transition: all 0.3s; }
+        .nav-card.active { background: var(--soft); color: var(--primary); font-weight: 600; }
+        .nav-card:hover { background: #e9efff; color: var(--primary); transform: translateX(4px); }
+        .nav-card div, .nav-card span { line-height: 1.2;} 
+        .main { flex: 1; padding: 28px 32px; }
+        .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .profile-mini { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .avatar { width: 44px; height: 44px; border-radius: 50%; background: #dfefff; display: flex; align-items: center; justify-content: center; font-weight: 600; color: var(--primary); font-size: 16px; }
+        .welcome { font-size: 24px; font-weight: 700; color: var(--primary); }
+        .subtitle { color: var(--text-muted); font-size: 14px; }
+        .card-stat { border-radius: 16px; background: var(--card-bg); padding: 24px; border: none; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05); transition: transform 0.2s; }
+        .card-stat:hover { transform: translateY(-3px); }
+        .card-stat .h3 { font-size: 28px; margin-top: 8px; margin-bottom: 4px; color: #1e3a8a; }
+        .table-wrap { background: var(--card-bg); padding: 20px; border-radius: 16px; border: none; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05); }
+        table.table { border-radius: 12px; overflow: hidden; }
+        table thead { background: var(--soft); }
+        table th, table td { vertical-align: middle; padding: 14px 12px; }
+        footer.small { color: #9ca3af; font-size: 12px; margin-top: 28px; padding: 12px; text-align: center; }
+        .col-md-6 .card { transition: all 0.3s ease-in-out; border: 1px solid transparent; cursor: pointer;}
+        .col-md-6 .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(30, 58, 138, 0.15) !important; border-color: var(--primary);}
+        .col-md-6 .card:hover .btn-primary { background-color: #163072; transform: scale(1.05);}
+    </style>
+
+
+</head>
+
+<body>
+    <div class="d-flex">
+        <aside class="sidebar d-flex flex-column">
+            <div class="brand">
+                <div class="logo">
+                    <img src="Photos/SSU LOGO.webp" alt="SSU Logo" style="width:100%; height:100%; object-fit:contain;">
+                </div>
+                <div>
+                    <div style="font-weight:700; color:var(--primary); font-size:18px;">SSU</div>
+                </div>
+            </div>
+
+            <nav class="px-3">
+                <ul class="list-unstyled">
+                    <li class="mb-1"><a href="Registrar.html" class="nav-link">
+                            <div class="nav-card">📊 Dashboard</div>
+                        </a></li>
+                    <li class="mb-1"><a href="StudentRecords.html" class="nav-link">
+                            <div class="nav-card">🧾 Student Data</div>
+                        </a></li>
+                    <li class="mb-1"><a href="GradingSystem.html" class="nav-link">
+                            <div class="nav-card">🎓 Grading System</div>
+                        </a></li>
+                    <li class="mb-1"><a href="Enrollments.html" class="nav-link">
+                            <div class="nav-card">📝 Enrollments</div>
+                        </a></li>
+                    <li class="mb-1"><a href="RegistrarReports.html" class="nav-link active">
+                            <div class="nav-card active">📈 Reports</div>
+                        </a></li>
+                </ul>
+            </nav>
+
+            <div class="mt-auto p-3">
+                <footer class="small">© Samar State University</footer>
+            </div>
+        </aside>
+
+        <main class="main">
+            <div class="topbar">
+                <div>
+                    <h2 class="welcome" id="welcomeText">Welcome, ...</h2>
+                    <p class="subtitle" id="roleText">Loading...</p>
+                </div>
+                <div class="dropdown">
+                    <div class="profile-mini dropdown-toggle" id="profileDropdown" data-bs-toggle="dropdown"
+                        aria-expanded="false" role="button">
+                        <div class="avatar" id="miniAvatar">R</div>
+                    </div>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+                        <li><a class="dropdown-item" href="#">Edit Profile</a></li>
+                        <li><a class="dropdown-item" href="#">Settings</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item text-danger" href="#" id="logoutBtn">Log Out</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <section>
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="fw-bold mb-0">Reports & Documents</h4>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card p-4 shadow-sm border-0 h-100">
+                            <h5 class="fw-semibold">Student Enrollment Report</h5>
+                            <p class="text-muted mb-3">Complete list of enrolled students for the current semester</p>
+                            <div class="mt-auto">
+                                <button class="btn btn-primary" id="generateEnrollmentPDF">
+                                    <i class="bi bi-file-earmark-pdf me-2"></i>Generate PDF
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card p-4 shadow-sm border-0 h-100">
+                            <h5 class="fw-semibold">Academic Performance Report</h5>
+                            <p class="text-muted mb-3">Summary of student grades and performance metrics</p>
+                            <div class="mt-auto">
+                                <button class="btn btn-primary" id="generateAcademicExcel">
+                                    <i class="bi bi-file-earmark-excel me-2"></i>Generate Excel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card p-4 shadow-sm border-0 h-100">
+                            <h5 class="fw-semibold">Report Card</h5>
+                            <p class="text-muted mb-3">Generate semester report cards for individual students</p>
+                            <div class="mt-auto">
+                                <button class="btn btn-primary" id="generateReportCardBtn">Create Report Card</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card p-4 shadow-sm border-0 h-100">
+                            <h5 class="fw-semibold">Print Enrollment Form</h5>
+                            <p class="text-muted mb-3">Generate enrollment form for individual students</p>
+                            <div class="mt-auto">
+                                <button class="btn btn-primary" id="printEnrollmentFormBtn" style="min-width: 180px;">
+                                    <i class="bi bi-printer me-2"></i>Print Form
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal fade" id="excelFilterModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Export Approved Grades</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <label class="form-label">Select Teacher</label>
+                    <select id="teacherSelect" class="form-select mb-3">
+                        <option value="">Loading...</option>
+                    </select>
+
+                    <label class="form-label">Select Approved Grade Record</label>
+                    <select id="recordSelect" class="form-select">
+                        <option value="">Select a teacher first...</option>
+                    </select>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-success" id="confirmExportExcel">
+                        <i class="bi bi-file-earmark-excel"></i> Export Excel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
+        import { getFirestore, doc, getDoc, collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+
+        if (!firebaseConfig.apiKey) {
+            console.error("Firebase configuration is missing.");
+            Object.assign(firebaseConfig, {
+                apiKey: "AIzaSyDZtGSfH-ugkWMeqtnrYy055cvugkJXbUM",
+                authDomain: "web-system-14f40.firebaseapp.com",
+                projectId: "web-system-14f40",
+                storageBucket: "web-system-14f40.appspot.com",
+                messagingSenderId: "537923893771",
+                appId: "1:537923893771:web:02d7b91c2a85c6ad8ba50e"
+            });
+        }
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const generateExcelBtn = document.getElementById("generateAcademicExcel");
+        const welcomeText = document.getElementById("welcomeText");
+        const roleText = document.getElementById("roleText");
+        const miniAvatar = document.getElementById("miniAvatar");
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                window.location.href = "/";
+                return;
+            }
+            try {
+                const userRef = doc(db, "users", user.uid);
+                const userSnap = await getDoc(userRef);
+                let name = "Registrar";
+                let role = "Registrar";
+                if (userSnap.exists()) {
+                    const data = userSnap.data();
+                    name = data.name || name;
+                    role = data.role || role;
+                }
+                if (welcomeText) welcomeText.textContent = `Welcome, ${name}`;
+                if (roleText) roleText.textContent = role;
+                if (miniAvatar) miniAvatar.textContent = name.charAt(0).toUpperCase();
+            } catch (error) {
+                console.error("Error fetching user details:", error);
+            }
+        });
+
+        document.getElementById("generateReportCardBtn").addEventListener("click", async () => {
+            const studentId = prompt("Enter Student ID Number to generate report card:");
+            if (!studentId) return;
+
+            try {
+                const approvedGradesRef = collection(db, "approvedGrades");
+                const snap = await getDocs(approvedGradesRef);
+
+                let studentGrades = [];
+                snap.forEach(docSnap => {
+                    const data = docSnap.data();
+                    const student = (data.students || []).find(s => s.idNumber === studentId);
+                    if (student) {
+                        studentGrades.push({
+                            subject: data.subject || "Unknown Subject",
+                            teacher: data.teacherName || "",
+                            grade: !student.grade || student.grade === "" ? "INC" : student.grade,
+                            course: student.course || "",
+                            year: student.yearLevel || "",
+                            section: student.section || ""
+                        });
+                    }
+                });
+
+                if (studentGrades.length === 0) {
+                    alert("No approved grades found for this student.");
+                    return;
+                }
+
+                const studentRef = query(collection(db, "studentRecords"), where("idNumber", "==", studentId));
+                const studentSnap = await getDocs(studentRef);
+                if (studentSnap.empty) {
+                    alert("Student record not found.");
+                    return;
+                }
+                const studentInfo = studentSnap.docs[0].data();
+
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF("p", "mm", "a4");
+
+                pdf.setFillColor(220, 220, 220);
+                pdf.rect(0, 0, 210, 30, "F");
+                pdf.setFont("Helvetica", "bold");
+                pdf.setTextColor(0, 0, 80);
+                pdf.setFontSize(18);
+                pdf.text("UNIVERSITY OF EXCELLENCE", 105, 18, { align: "center" });
+
+                pdf.setFont("Helvetica", "normal");
+                pdf.setTextColor(0, 0, 0);
+                pdf.setFontSize(12);
+                pdf.text("Official Transcript / Report Card", 105, 25, { align: "center" });
+
+                pdf.setFont("Helvetica", "normal");
+                pdf.setFontSize(10);
+                pdf.text(`Academic Year: 2025-2026`, 14, 36);
+                pdf.text(`Semester: 1st Semester`, 150, 36);
+
+                pdf.setFont("Helvetica", "bold");
+                pdf.text("Student Information", 14, 46);
+                pdf.setFont("Helvetica", "normal");
+                pdf.text(`Name: ${studentInfo.name}`, 14, 52);
+                pdf.text(`ID Number: ${studentInfo.idNumber}`, 14, 58);
+                pdf.text(`Course: ${studentInfo.course}`, 110, 52);
+                pdf.text(`Year & Section: ${studentInfo.yearLevel} / ${studentInfo.section}`, 110, 58);
+
+                const tableTop = 74;
+                const rowHeight = 8;
+
+                pdf.setFont("Helvetica", "bold");
+                pdf.setFillColor(200, 200, 200);
+                pdf.rect(14, tableTop, 182, rowHeight, "F");
+                pdf.setTextColor(0, 0, 0);
+                pdf.text("Subject", 16, tableTop + 6);
+                pdf.text("Instructor", 100, tableTop + 6);
+                pdf.text("Grade", 170, tableTop + 6);
+
+                let y = tableTop + rowHeight;
+                pdf.setFont("Helvetica", "normal");
+                studentGrades.forEach((g, index) => {
+
+                    if (index % 2 === 0) pdf.setFillColor(245, 245, 245);
+                    else pdf.setFillColor(255, 255, 255);
+                    pdf.rect(14, y, 182, rowHeight, "F");
+
+                    pdf.setTextColor(0, 0, 0);
+                    pdf.text(g.subject, 16, y + 6);
+                    pdf.text(g.teacher, 100, y + 6);
+                    pdf.text(g.grade, 170, y + 6);
+
+                    y += rowHeight;
+                    if (y > 280) {
+                        pdf.addPage();
+                        y = 20;
+                    }
+                });
+
+                pdf.setFont("Helvetica", "italic");
+                pdf.setFontSize(9);
+                pdf.text("This is an official document issued by the University of Excellence.", 105, 285, { align: "center" });
+
+                pdf.setFont("Helvetica", "normal");
+                pdf.text("Registrar Signature: ____________________", 14, 295);
+                pdf.text("Date: _______________", 150, 295);
+
+                pdf.save(`${studentInfo.name}_ReportCard.pdf`);
+
+            } catch (err) {
+                console.error("Report Card Error:", err);
+                alert("Failed to generate report card. Check console for details.");
+            }
+        });
+
+        document.getElementById("generateEnrollmentPDF").addEventListener("click", async () => {
+            try {
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF();
+
+                const title = "Student Enrollment Report";
+                const sem = "1st Semester, School Year 2024 - 2025";
+
+                pdf.setFont("Helvetica", "bold");
+                pdf.setFontSize(16);
+                pdf.text(title, 105, 20, { align: "center" });
+
+                pdf.setFontSize(11);
+                pdf.text(sem, 105, 28, { align: "center" });
+
+                pdf.setLineWidth(0.5);
+                pdf.line(10, 32, 200, 32);
+
+                pdf.setFontSize(10);
+                pdf.setFont("Helvetica", "bold");
+                pdf.text("ID Number", 15, 40);
+                pdf.text("Student Name", 55, 40);
+                pdf.text("Course", 120, 40);
+                pdf.text("Year", 160, 40);
+                pdf.text("Section", 180, 40);
+
+                pdf.setFont("Helvetica", "normal");
+
+                const studentsRef = collection(db, "studentRecords");
+                const studentSnap = await getDocs(studentsRef);
+
+                let students = [];
+
+                studentSnap.forEach((doc) => {
+                    const s = doc.data();
+                    if (s.status === "Active") {
+                        students.push({
+                            idNumber: s.idNumber || "",
+                            name: s.name || "",
+                            course: s.course || "",
+                            year: s.yearLevel || "",
+                            section: s.section || ""
+                        });
+                    }
+                });
+
+                students.sort((a, b) => {
+                    const course = a.course.localeCompare(b.course);
+                    if (course !== 0) return course;
+
+                    const getYear = y => parseInt(String(y).replace(/\D/g, "")) || 0;
+                    const yr = getYear(a.year) - getYear(b.year);
+                    if (yr !== 0) return yr;
+
+                    const section = a.section.localeCompare(b.section);
+                    if (section !== 0) return section;
+
+                    return a.name.localeCompare(b.name);
+                });
+
+                let y = 48;
+                let count = 0;
+
+                students.forEach(s => {
+                    pdf.text(String(s.idNumber), 15, y);
+                    pdf.text(String(s.name), 55, y);
+                    pdf.text(String(s.course), 120, y);
+                    pdf.text(String(s.year), 160, y);
+                    pdf.text(String(s.section), 180, y);
+
+                    y += 8;
+                    count++;
+
+                    if (y > 270) {
+                        pdf.addPage();
+
+                        pdf.setFont("Helvetica", "bold");
+                        pdf.text("ID Number", 15, 20);
+                        pdf.text("Student Name", 55, 20);
+                        pdf.text("Course", 120, 20);
+                        pdf.text("Year", 160, 20);
+                        pdf.text("Section", 180, 20);
+
+                        pdf.setFont("Helvetica", "normal");
+                        y = 28;
+                    }
+                });
+
+                pdf.setLineWidth(0.2);
+                pdf.line(10, y, 200, y);
+
+                pdf.setFont("Helvetica", "bold");
+                pdf.text(`Total Enrolled Students: ${count}`, 15, y + 10);
+
+                pdf.save("Enrollment_Report.pdf");
+
+            } catch (err) {
+                console.error("PDF Generation Error:", err);
+                alert("Failed to generate PDF.");
+            }
+        });
+
+        function normalizeApprovedGradeRecord(student, data) {
+            let finalGrade = "";
+            if (student.status === "Dropped") {
+                finalGrade = "DROPPED";
+            } else if (!student.grade || student.grade === "") {
+                finalGrade = "INC";
+            } else {
+                finalGrade = student.grade;
+            }
+
+            return {
+                Teacher: data.teacherName || "",
+                StudentID: student.idNumber || "",
+                StudentName: student.name || "",
+                Course: student.course || "",
+                YearLevel: normalizeYearLevel(student.yearLevel) || "",
+                Section: student.section || "",
+                Grade: finalGrade
+            };
+        }
+
+        generateExcelBtn.addEventListener("click", openExcelFilterModal);
+
+        async function openExcelFilterModal() {
+            const teacherSelect = document.getElementById("teacherSelect");
+            const recordSelect = document.getElementById("recordSelect");
+
+            teacherSelect.innerHTML = `<option value="">Loading...</option>`;
+            recordSelect.innerHTML = `<option value="">Select a teacher first...</option>`;
+
+            const colRef = collection(db, "approvedGrades");
+            const snap = await getDocs(colRef);
+
+            const teacherSet = new Set();
+            snap.forEach(doc => {
+                const d = doc.data();
+                if (d.teacherName) teacherSet.add(d.teacherName);
+            });
+
+            teacherSelect.innerHTML = `<option value=""> Select Teacher </option>`;
+            teacherSet.forEach(t => {
+                teacherSelect.innerHTML += `<option value="${t}">${t}</option>`;
+            });
+
+            teacherSelect.onchange = () => loadTeacherRecords(teacherSelect.value);
+
+            const exportFilteredBtn = document.getElementById("confirmExportExcel");
+            exportFilteredBtn.onclick = exportFilteredExcel;
+
+            new bootstrap.Modal(document.getElementById("excelFilterModal")).show();
+        }
+
+        function getCourseAcronym(courseName) {
+            if (!courseName) return "";
+
+            const normalized = courseName.toLowerCase();
+
+            if (normalized.includes("information technology")) return "BSIT";
+            if (normalized.includes("information systems")) return "BSIS";
+            if (normalized.includes("psychology")) return "BS Psych";
+            if (normalized.includes("applied statistics")) return "BS Stat";
+
+            return courseName;
+        }
+
+        function normalizeYearLevel(year) {
+            if (!year) return "";
+
+            year = year.toString().trim().toLowerCase();
+
+            if (!isNaN(year)) return year;
+
+            if (year.includes("1")) return "1";
+            if (year.includes("2")) return "2";
+            if (year.includes("3")) return "3";
+            if (year.includes("4")) return "4";
+
+            if (year.includes("first")) return "1";
+            if (year.includes("second")) return "2";
+            if (year.includes("third")) return "3";
+            if (year.includes("fourth")) return "4";
+
+            return year;
+        }
+
+        async function loadTeacherRecords(teacher) {
+            const recordSelect = document.getElementById("recordSelect");
+
+            if (!teacher) {
+                recordSelect.innerHTML = `<option value="">Select a teacher first...</option>`;
+                return;
+            }
+
+            recordSelect.innerHTML = `<option value="">Loading...</option>`;
+
+            const colRef = collection(db, "approvedGrades");
+            const snap = await getDocs(colRef);
+
+            let options = [];
+
+            snap.forEach(doc => {
+                const d = doc.data();
+
+                if (d.teacherName === teacher) {
+
+                    const firstStudent = d.students && d.students.length > 0 ? d.students[0] : null;
+                    const course = firstStudent ? firstStudent.course : "";
+
+                    const acronym = getCourseAcronym(course);
+
+                    const year = firstStudent ? normalizeYearLevel(firstStudent.yearLevel) : "";
+                    const section = firstStudent ? firstStudent.section : "";
+
+                    const subject = d.subject || "";
+
+                    const label = `${acronym} ${year}${section} - ${subject}`;
+
+                    options.push({ id: doc.id, label });
+                }
+            });
+
+            if (options.length === 0) {
+                recordSelect.innerHTML = `<option value="">No records found</option>`;
+                return;
+            }
+
+            recordSelect.innerHTML = `<option value=""> Select Record </option>`;
+            options.forEach(r => {
+                recordSelect.innerHTML += `<option value="${r.id}">${r.label}</option>`;
+            });
+        }
+
+        async function exportFilteredExcel() {
+            const recordSelect = document.getElementById("recordSelect");
+            const recordID = recordSelect.value;
+
+            if (!recordID) {
+                alert("Please select a record to export.");
+                return;
+            }
+
+            const exportBtn = document.getElementById("confirmExportExcel");
+            exportBtn.disabled = true;
+            exportBtn.innerHTML = "Preparing...";
+
+            try {
+                const docRef = doc(db, "approvedGrades", recordID);
+                const docSnap = await getDoc(docRef);
+
+                if (!docSnap.exists()) {
+                    alert("Record not found.");
+                    exportBtn.disabled = false;
+                    exportBtn.innerHTML = "Export Excel";
+                    return;
+                }
+
+                const data = docSnap.data();
+                const rows = [];
+
+                (data.students || []).forEach(student => {
+                    rows.push(normalizeApprovedGradeRecord(student, data));
+                });
+
+
+                const worksheet = XLSX.utils.json_to_sheet(rows);
+
+                worksheet["!cols"] = [
+                    { wch: 25 },
+                    { wch: 15 },
+                    { wch: 30 },
+                    { wch: 25 },
+                    { wch: 12 },
+                    { wch: 10 },
+                    { wch: 10 }
+                ];
+
+                const workbook = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(workbook, worksheet, "approvedGrades");
+
+                XLSX.writeFile(
+                    workbook,
+                    `approvedGrades_${data.teacherName}_${data.subject}.xlsx`
+                );
+
+            } catch (err) {
+                console.error("Excel Export Error:", err);
+                alert("Export failed. Check console for details.");
+            }
+
+            exportBtn.disabled = false;
+            exportBtn.innerHTML = "Export Excel";
+        }
+
+        const courseOfferings = {
+            "BS Applied Statistics": [
+                { classCode: "A285", code: "STAT 101", description: "Fundamentals of Probability", units: 3, lab: 3, instructor: "Nikola Jokic", schedule: "9-12 PM CASACAD 6" },
+                { classCode: "A286", code: "STAT 102", description: "Statistical Software & Prog.", units: 2, lab: 1, instructor: "Joel Embiid", schedule: "T/Th 8-9:30 AM NCAS 101" },
+                { classCode: "A287", code: "STAT 103", description: "Descriptive Statistics", units: 3, lab: 2, instructor: "Damian Lillard", schedule: "W/F 10-11:30 AM NCAS 102" },
+                { classCode: "A288", code: "MATH 101", description: "Calculus I (Integration)", units: 3, lab: 2, instructor: "Jayson Tatum", schedule: "M/Th 11:30-1 PM CASACAD 5" },
+                { classCode: "A289", code: "GEC 05", description: "Science, Tech and Society", units: 3, lab: 0, instructor: "Ja Morant", schedule: "F 1-4 PM CASACAD 4" }
+            ],
+            "BSIT": [
+                { classCode: "B101", code: "IT 101", description: "Introduction to Computing", units: 2, lab: 1, instructor: "LeBron James", schedule: "M/W 8-9:30 AM NCAS 201" },
+                { classCode: "B102", code: "IT 102", description: "Computer Programming 1", units: 2, lab: 1, instructor: "Stephen Curry", schedule: "9-12 PM CASACAD 6" },
+                { classCode: "B103", code: "IT 103", description: "Networking and Data Comm.", units: 3, lab: 0, instructor: "Kevin Durant", schedule: "M 1-4 PM NCAS 202" },
+                { classCode: "B104", code: "IT 104", description: "Data Structs & Algo", units: 3, lab: 0, instructor: "Kawhi Leonard", schedule: "W 1-4 PM NCAS 203" },
+                { classCode: "G001", code: "GEC 01", description: "Readings in PH History", units: 3, lab: 0, instructor: "Devin Booker", schedule: "T/F 11:30-1 PM CASACAD 6" }
+            ],
+            "BSIS": [
+                { classCode: "C201", code: "IS 101", description: "Fund. of Info Systems", units: 3, lab: 3, instructor: "Luka Doncic", schedule: "9-12 PM CASACAD 6" },
+                { classCode: "C202", code: "IS 102", description: "Business Process Mgmt", units: 3, lab: 3, instructor: "Zion Williamson", schedule: "T/Th 1-2:30 PM NCAS 301" },
+                { classCode: "C203", code: "IS 103", description: "Systems Analysis Design", units: 2, lab: 1, instructor: "Trae Young", schedule: "F 8-11 AM NCAS 302" },
+                { classCode: "C204", code: "IT 105", description: "Database Mgmt Systems", units: 3, lab: 3, instructor: "Ja Morant", schedule: "W 2:30-5:30 PM CASACAD 7" },
+                { classCode: "G002", code: "GEC 02", description: "The Contemporary World", units: 3, lab: 0, instructor: "Paul George", schedule: "M 11-12:30 PM NCAS 303" }
+            ],
+            "BS Psychology": [
+                { classCode: "P301", code: "PSY 101", description: "General Psychology", units: 3, lab: 3, instructor: "Giannis A.", schedule: "9-12 PM CASACAD 6" },
+                { classCode: "P302", code: "PSY 102", description: "Abnormal Psychology", units: 3, lab: 3, instructor: "Jimmy Butler", schedule: "M/W 1-2:30 PM NCAS 401" },
+                { classCode: "P303", code: "PSY 103", description: "Psychological Statistics", units: 2, lab: 1, instructor: "De'Aaron Fox", schedule: "F 1-4 PM CASACAD 5" },
+                { classCode: "G003", code: "GEC 03", description: "Purposive Communication", units: 3, lab: 0, instructor: "Kyrie Irving", schedule: "T/Th 8-9:30 AM NCAS 402" },
+                { classCode: "N001", code: "NSTP 1", description: "National Service Training", units: 3, lab: 0, instructor: "Jalen Brunson", schedule: "Sat 8-11 AM GYM" }
+            ]
+        };
+
+
+        document.getElementById("printEnrollmentFormBtn").addEventListener("click", async () => {
+            const studentId = prompt("Enter Student ID Number to print form:");
+            if (!studentId) return;
+
+            try {
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF("p", "mm", "a4");
+
+                const q = query(collection(db, "studentRecords"), where("idNumber", "==", studentId));
+                const querySnap = await getDocs(q);
+
+                if (querySnap.empty) {
+                    alert("Student not found in Records.");
+                    return;
+                }
+
+                const s = querySnap.docs[0].data();
+
+                const fullCourseTitles = {
+                    "BSIT": "Bachelor of Science in Information Technology",
+                    "BSIS": "Bachelor of Science in Information System",
+                    "BS Applied Statistics": "Bachelor of Science in Applied Statistics",
+                    "BS Psychology": "Bachelor of Science in Psychology",
+                };
+                const coursePrefixes = { "BSIT": "IT", "BSIS": "IS", "BS Applied Statistics": "BS Stat", "BS Psychology": "BS-Psych" };
+
+                const courseFullName = fullCourseTitles[s.course] || s.course;
+                const yearNumber = s.yearLevel ? s.yearLevel.charAt(0) : '';
+                const studentStatus = (parseInt(yearNumber) === 1) ? "New Student" : "Old Student";
+                const coursePrefix = coursePrefixes[s.course] || s.course;
+                const sectionFormatted = `${coursePrefix} ${yearNumber}${s.section || ''}`;
+
+                const printedDate = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+                const printedDateTime = new Date().toLocaleString('en-US', { dateStyle: 'short', timeStyle: 'short' });
+                const subjects = courseOfferings[s.course] || [];
+
+                pdf.setFont("Helvetica", "bold");
+                pdf.setFontSize(14);
+                pdf.text("COLLEGE OF ARTS AND SCIENCES", 105, 18, { align: "center" });
+                pdf.setFontSize(11);
+                pdf.text(courseFullName, 105, 24, { align: "center" });
+                pdf.setFont("Helvetica", "normal");
+                pdf.setFontSize(10);
+                pdf.text("1st Semester 2025-2026", 105, 30, { align: "center" });
+
+                let yCursor = 40;
+                const infoSpacing = 5;
+
+                pdf.setFont("Helvetica", "normal");
+                pdf.setFontSize(9);
+
+                pdf.text(`Name: ${s.name}`, 14, yCursor);
+                pdf.text(`ID Number: ${s.idNumber}`, 120, yCursor);
+                yCursor += infoSpacing;
+
+                pdf.text(`Course: ${courseFullName}`, 14, yCursor);
+                pdf.text(`Date Printed: ${printedDate}`, 120, yCursor);
+                yCursor += infoSpacing;
+
+                pdf.text(`Major:`, 14, yCursor);
+                pdf.text(`Status: ${studentStatus}`, 120, yCursor);
+                yCursor += infoSpacing;
+
+                pdf.text(`Year & Section: ${s.yearLevel} / ${sectionFormatted}`, 14, yCursor);
+                yCursor += 10;
+
+                const lineHeight = 6;
+
+                const columnX = {
+                    classCode: 8,
+                    courseNo: 24,
+                    description: 48,
+                    units: 95,
+                    lab: 105,
+                    instructor: 115,
+                    schedule: 145,
+                    section: 200
+                };
+
+                pdf.setFont("Helvetica", "bold");
+                pdf.setFontSize(7);
+                pdf.text("CODE", columnX.classCode, yCursor);
+                pdf.text("COURSE NO.", columnX.courseNo, yCursor);
+                pdf.text("DESCRIPTION", columnX.description, yCursor);
+                pdf.text("UNITS", columnX.units, yCursor, { align: 'center' });
+                pdf.text("LAB", columnX.lab, yCursor, { align: 'center' });
+                pdf.text("INSTRUCTOR", columnX.instructor, yCursor);
+                pdf.text("SCHEDULE & ROOM", columnX.schedule, yCursor);
+                pdf.text("SECTION", columnX.section, yCursor, { align: 'right' });
+
+                yCursor += 2;
+                yCursor += lineHeight / 1.5;
+                pdf.setFont("Helvetica", "normal");
+                pdf.setFontSize(8);
+
+                let totalUnits = 0;
+                let totalLab = 0;
+
+                subjects.slice(0, 8).forEach(sub => {
+                    yCursor += lineHeight;
+
+                    pdf.text(sub.classCode || "A000", columnX.classCode, yCursor);
+                    pdf.text(sub.code, columnX.courseNo, yCursor);
+
+                    let desc = sub.description;
+                    if (desc.length > 25) desc = desc.substring(0, 24) + "...";
+                    pdf.text(desc, columnX.description, yCursor);
+
+                    pdf.text(String(sub.units), columnX.units, yCursor, { align: 'center' });
+                    pdf.text(String(sub.lab), columnX.lab, yCursor, { align: 'center' });
+
+                    totalUnits += Number(sub.units || 0);
+                    totalLab += Number(sub.lab || 0);
+
+                    let instr = sub.instructor;
+                    if (instr.length > 15) instr = instr.substring(0, 14) + ".";
+                    pdf.text(instr, columnX.instructor, yCursor);
+
+                    pdf.text(sub.schedule, columnX.schedule, yCursor);
+                    pdf.text(sectionFormatted, columnX.section, yCursor, { align: 'right' });
+                });
+
+                yCursor += lineHeight / 1.5;
+
+                yCursor += 4;
+                pdf.setFont("Helvetica", "bold");
+
+                pdf.text("Total Units", columnX.description + 10, yCursor);
+
+                pdf.text(String(totalUnits), columnX.units, yCursor, { align: 'center' });
+                pdf.text(String(totalLab), columnX.lab, yCursor, { align: 'center' });
+
+                yCursor += 10;
+
+                const leftColX = 12;
+                const leftPriceX = 100;
+                const rightColX = 110;
+                const rightPriceX = 198;
+                let leftYCursor = yCursor;
+                let rightYCursor = yCursor;
+                const feeSpacing = 4.5;
+                const totalEnrollmentFee = 4735.00;
+                const otherFeesTotal = 120.00 + 80.00;
+                const totalAssessment = totalEnrollmentFee + otherFeesTotal;
+
+                pdf.setFont("Helvetica", "bold");
+                pdf.setFontSize(10);
+                pdf.text("ENROLLMENT FEES", leftColX, leftYCursor);
+                leftYCursor += 6;
+
+                pdf.setFont("Helvetica", "normal");
+                pdf.text("Tuition fees: 24x120/unit", leftColX, leftYCursor);
+                pdf.text("2,880.00", leftPriceX, leftYCursor, { align: "right" });
+                leftYCursor += 6;
+
+                pdf.setFont("Helvetica", "bold");
+                pdf.text("Miscellaneous Fees:", leftColX, leftYCursor);
+                leftYCursor += 6;
+                pdf.setFont("Helvetica", "normal");
+
+                const fees = [
+                    { label: "Computer Laboratory: 2 x 150/subjects", price: "300.00" },
+                    { label: "Supreme Student Assembly (SSA)", price: "50.00" },
+                    { label: "PPA", price: "50.00" },
+                    { label: "Student Accident Insurance", price: "50.00" },
+                    { label: "Guidance fee", price: "50.00" },
+                    { label: "INTERNET FEE", price: "300.00" },
+                    { label: "SCUAA Fee", price: "50.00" },
+                    { label: "FFPPC Fee", price: "30.00" },
+                    { label: "Dental fee", price: "60.00" },
+                    { label: "Registration fee", price: "60.00" },
+                    { label: "Library fee", price: "200.00" },
+                    { label: "ID Validation Fee", price: "5.00" },
+                    { label: "Development fee", price: "200.00" },
+                    { label: "Athletic fee", price: "100.00" },
+                    { label: "Sports Fee", price: "100.00" },
+                    { label: "Sports Development fee", price: "100.00" },
+                    { label: "School Organ", price: "40.00" },
+                    { label: "Cultural fee", price: "50.00" },
+                    { label: "Medical fee", price: "60.00" }
+                ];
+
+                fees.forEach(fee => {
+                    pdf.text(fee.label, leftColX, leftYCursor);
+                    pdf.text(fee.price, leftPriceX, leftYCursor, { align: "right" });
+                    leftYCursor += feeSpacing;
+                });
+
+
+                leftYCursor += 5;
+
+                pdf.setFont("Helvetica", "bold");
+                pdf.setFontSize(11);
+
+                pdf.text(totalEnrollmentFee.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ","), leftPriceX, leftYCursor, { align: "right" });
+
+                pdf.setFont("Helvetica", "bold");
+                pdf.setFontSize(10);
+                pdf.text("Other Fees:", rightColX, rightYCursor);
+                rightYCursor += 6;
+                pdf.setFont("Helvetica", "normal");
+
+                pdf.text("TESTBOOKLET: 5 x 5subjects", rightColX, rightYCursor);
+                pdf.text("120.00", rightPriceX, rightYCursor, { align: "right" });
+                rightYCursor += feeSpacing;
+
+                pdf.text("Security fee", rightColX, rightYCursor);
+                pdf.text("80.00", rightPriceX, rightYCursor, { align: "right" });
+                rightYCursor += feeSpacing;
+
+                rightYCursor += 5;
+
+                pdf.setFont("Helvetica", "bold");
+                pdf.setFontSize(10);
+                pdf.text("Total Other Fees", rightColX, rightYCursor);
+                pdf.text(otherFeesTotal.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ","), rightPriceX, rightYCursor, { align: "right" });
+                rightYCursor += 10;
+
+                pdf.setFontSize(11);
+                pdf.text("TOTAL ASSESSMENT", rightColX, rightYCursor);
+                pdf.text(totalAssessment.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ","), rightPriceX, rightYCursor, { align: "right" });
+
+                rightYCursor += 10;
+                pdf.setFontSize(10);
+                pdf.text("DISCOUNT: FREE HIGHER EDUCATION", rightColX, rightYCursor);
+                rightYCursor += 6;
+                pdf.setFont("Helvetica", "normal");
+
+                const discountedFees = [
+                    { label: "Tuition Fee", price: "2,880.00" },
+                    { label: "Computer Laboratory", price: "300.00" },
+                    { label: "Supreme Student Assembly (SSA)", price: "50.00" },
+                    { label: "PPA", price: "50.00" },
+                    { label: "Student Accident Insurance", price: "50.00" },
+                    { label: "Guidance fee", price: "50.00" },
+                    { label: "INTERNET FEE", price: "300.00" },
+                    { label: "SCUAA Fee", price: "50.00" },
+                    { label: "FFPCC Fee", price: "30.00" },
+                    { label: "Dental fee", price: "60.00" },
+                    { label: "Registration fee", price: "60.00" },
+                    { label: "Library fee", price: "200.00" },
+                    { label: "ID Validation Fee", price: "5.00" }
+                ];
+
+                const totalDiscount = 4185.00;
+
+                discountedFees.forEach(fee => {
+                    pdf.text(fee.label, rightColX, rightYCursor);
+                    pdf.text(fee.price, rightPriceX, rightYCursor, { align: "right" });
+                    rightYCursor += feeSpacing;
+                });
+
+                let footerBaseY = Math.max(leftYCursor, rightYCursor) + 12;
+
+                pdf.setFont("Helvetica", "bold");
+                pdf.setFontSize(9);
+                pdf.text("SCHEDULE OF PAYMENTS:", 12, footerBaseY);
+
+                let schedY = footerBaseY + 5;
+                pdf.setFont("Helvetica", "normal");
+                pdf.text("Upon Enrollment", 12, schedY);
+                pdf.text("200.00", 52, schedY, { align: "right" });
+
+                schedY += 5;
+                pdf.text("Balance payable", 12, schedY);
+                pdf.text("0.00", 52, schedY, { align: "right" });
+
+                let procX = 75;
+                let procY = footerBaseY;
+
+                pdf.setFont("Helvetica", "normal");
+                pdf.setFontSize(8);
+                const procLabel = "Processed by:";
+                const labelWidth = pdf.getTextWidth(procLabel);
+
+                pdf.text(procLabel, procX, procY);
+
+                pdf.setFont("Helvetica", "bold");
+                const procName = "ZORABEL ABELLAR";
+                const nameWidth = pdf.getTextWidth(procName);
+                const spacing = 2;
+
+                pdf.text(procName, procX + labelWidth + spacing, procY);
+
+                procY += 5;
+
+                const totalBlockWidth = labelWidth + spacing + nameWidth;
+                const centerX = procX + (totalBlockWidth / 2);
+
+                pdf.setFont("Helvetica", "normal");
+                pdf.setFontSize(8);
+                pdf.text(printedDateTime, centerX, procY, { align: "center" });
+
+                let deanX = 150;
+                let deanY = footerBaseY;
+
+                pdf.setFont("Helvetica", "bold");
+                pdf.setFontSize(8);
+                const deanLabel = "Dean:";
+                const deanName = "FLORABELLE B. PATOSA, Ph.D.";
+
+                const deanLabelWidth = pdf.getTextWidth(deanLabel);
+                const deanNameWidth = pdf.getTextWidth(deanName);
+                const deanSpacing = 1.5;
+
+                pdf.text(deanLabel, deanX, deanY);
+                pdf.text(deanName, deanX + deanLabelWidth + deanSpacing, deanY);
+
+                const underlineY = deanY + 1.5;
+                pdf.line(deanX, underlineY, deanX + deanLabelWidth + deanSpacing + deanNameWidth, underlineY);
+
+                const signatureBlockY = schedY + 15;
+
+                let vpsasY = signatureBlockY;
+
+                pdf.setFont("Helvetica", "bold");
+                pdf.setFontSize(9);
+                const vpsasName = "CATHY M. REALINO";
+                const vpsasTitle = "Vice President for Student Affairs and Services";
+                const vpsasCenterX = 32;
+
+                pdf.text("VPSAS:", 12, vpsasY);
+
+                pdf.text(vpsasName, vpsasCenterX, vpsasY + 5, { align: "center" });
+
+                pdf.setFont("Helvetica", "normal");
+                pdf.setFontSize(8);
+                const titleStartX = 12;
+                pdf.text(vpsasTitle, titleStartX, vpsasY + 10);
+
+                let cashierY = signatureBlockY;
+
+                pdf.setFont("Helvetica", "bold");
+                pdf.setFontSize(9);
+                const cashierName = "CABACANG M. TRISTAN";
+
+                pdf.text("Cashier:", procX, cashierY);
+
+                pdf.text(cashierName, centerX, cashierY + 5, { align: "center" });
+
+                pdf.setFont("Helvetica", "normal");
+                pdf.setFontSize(8);
+                pdf.text("Cashier III", centerX, cashierY + 10, { align: "center" });
+
+                let regY = signatureBlockY;
+
+                pdf.setFont("Helvetica", "bold");
+                pdf.setFontSize(9);
+                const registrarName = "QUENCY B. TAMBAL";
+                const registrarTitle = "University Registrar";
+                const registrarCenterX = deanX + (deanLabelWidth + deanSpacing + deanNameWidth) / 2;
+
+                pdf.text("Registrar:", deanX, regY);
+
+                pdf.text(registrarName, registrarCenterX, regY + 5, { align: "center" });
+
+                pdf.setFont("Helvetica", "normal");
+                pdf.setFontSize(8);
+                pdf.text(registrarTitle, registrarCenterX, regY + 10, { align: "center" });
+
+
+                pdf.save(`${s.name}_Enrollment_Form.pdf`);
+
+            } catch (err) {
+                console.error("Print Form Error:", err);
+                alert("Failed to generate enrollment form.");
+            }
+        });
+
+        document.getElementById("logoutBtn").addEventListener("click", async () => {
+            await signOut(auth);
+            window.location.href = "index.html";
+        });
+    </script>
+</body>
+
+</html>

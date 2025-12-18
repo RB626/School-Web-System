@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Reports | School Portal</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  
+  <style>
+    :root { --primary: #1E3A8A; --secondary: #f1f5ff; --soft: #f0f4ff; --card-bg: #fff; --text-muted: #6b7280; }
+     body { font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: var(--secondary); color: #1f2937; }
+    .sidebar { width: 250px; min-height: 100vh; background: #fff; border-right: 1px solid #eee; }
+    .brand { display: flex; gap: 12px; align-items: center; padding: 28px; }
+    .brand .logo { width: 48px; height: 48px; background: linear-gradient(135deg, #dff1ff, #cfe7ff); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    .nav-card { border-radius: 12px; padding: 14px 18px; margin-bottom: 8px; color: #243b7a; display: flex; gap: 14px; align-items: center; transition: all 0.3s; }
+    .nav-card.active { background: var(--soft); color: var(--primary); font-weight: 600; }
+    .nav-card:hover { background: #e9efff; color: var(--primary); transform: translateX(4px); }
+    .main { flex: 1; padding: 28px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 22px; }
+    .profile-mini { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .avatar { width: 44px; height: 44px; border-radius: 50%; background: #dfefff; display: flex; align-items: center; justify-content: center; font-weight: 600; color: var(--primary); font-size: 16px; }
+    .welcome { font-size: 22px; font-weight: 700; color: var(--primary); }
+    .subtitle { color: #6b7280; font-size: 13px; }
+    .report-card { background: var(--card-bg); border-radius: 16px; padding: 24px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.3s ease; cursor: pointer; } 
+    .report-card:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 10px 20px rgba(30,58,138,0.15); }
+    .report-card .btn-primary { transition: all 0.2s ease; }
+    .report-card .btn-primary:hover { background-color: #163072; transform: scale(1.05); } 
+    .card-stat { transition:transform 0.2s; } .card-stat:hover { transform:translateY(-3px); } 
+    .col-md-6 .card { transition: all 0.3s ease-in-out; border: 1px solid transparent; cursor: pointer;}
+    .col-md-6 .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(30, 58, 138, 0.15) !important; border-color: var(--primary);}
+    .col-md-6 .card:hover .btn-primary { background-color: #163072; transform: scale(1.05);} 
+    .element { transition:all 0.3s ease; } 
+    .element:hover { background:#e9efff; color:var(--primary); transform:translateY(-4px); box-shadow:0 8px 16px rgba(0,0,0,0.08); }
+    .report-title { font-weight: 600; color: #111827; margin-bottom: 12px; font-size: 16px; }
+    .report-desc { color: #6b7280; font-size: 14px; margin-bottom: 24px; flex-grow: 1; }
+    .export-btn { border-radius: 8px; width: 100%; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s ease; }
+    .export-btn:hover { transform: scale(1.03); }
+    .sidebar .list-unstyled { padding-left: 0; margin: 0 12px; }
+    .sidebar .nav-item a { color: #243b7a; display: block; padding: 10px 12px; border-radius: 8px; text-decoration: none; }
+    footer.small { color: #9ca3af; font-size: 12px; margin-top: 28px; padding: 12px; text-align: center; }
+</style>
+
+</head>
+
+<body>
+  <div class="d-flex">
+    <aside class="sidebar d-flex flex-column">
+      <div class="brand">
+        <div class="logo">
+          <img src="Photos/SSU LOGO.webp" alt="SSU Logo" style="width:100%; height:100%; object-fit:contain;">
+        </div>
+        <div>
+          <div style="font-weight:700; color:var(--primary); font-size:18px;">SSU</div>
+        </div>
+      </div>
+
+      <nav class="px-3">
+        <ul class="list-unstyled">
+          <li class="mb-1"><a href="cashier.html" class="nav-link"><div class="nav-card">💰 Dashboard</div></a></li>
+          <li class="mb-1"><a href="payments.html" class="nav-link"><div class="nav-card">🧾 Payments</div></a></li>
+          <li class="mb-1"><a href="receipts.html" class="nav-link"><div class="nav-card">📄 Receipts</div></a></li>
+          <li class="mb-1"><a href="CashierReports.html" class="nav-link active"><div class="nav-card active">📑 Reports</div></a></li>
+          <li class="mb-1"><a href="CashierSettings.html" class="nav-link"><div class="nav-card">⚙️ Settings</div></a></li>
+        </ul>
+      </nav>
+
+      <div class="mt-auto p-3">
+        <footer class="small">© Samar State University</footer>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2 class="welcome" id="welcomeText">Welcome, —</h2>
+          <p class="subtitle" id="roleText">Cashier</p>
+        </div>
+
+        <div class="dropdown">
+          <div class="profile-mini dropdown-toggle" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false" role="button">
+            <div class="avatar" id="miniAvatar">C</div>
+          </div>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+            <li><a class="dropdown-item" href="#">Edit Profile</a></li>
+            <li><a class="dropdown-item" href="#">Settings</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="#" id="logoutBtn">Log Out</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <section>
+        <div class="mb-4">
+          <h5 class="mb-0" style="color: #333;">Financial Reports</h5>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="report-card shadow-sm">
+              <div>
+                <div class="report-title">Daily Collection Report</div>
+                <p class="report-desc">Summary of all payments collected today</p>
+              </div>
+              <button id="dailyBtn" class="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-download" viewBox="0 0 16 16">
+                  <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                  <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+                </svg>
+                Export PDF
+              </button>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="report-card shadow-sm">
+              <div>
+                <div class="report-title">Monthly Revenue Report</div>
+                <p class="report-desc">Complete financial summary for the month</p>
+              </div>
+              <button id="monthlyBtn" class="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-download" viewBox="0 0 16 16">
+                  <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                  <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+                </svg>
+                Export Excel
+              </button>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="report-card shadow-sm">
+              <div>
+                <div class="report-title">Outstanding Balance Report</div>
+                <p class="report-desc">List of students with pending payments</p>
+              </div>
+              <button id="outstandingBtn" class="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-download" viewBox="0 0 16 16">
+                  <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                  <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+                </svg>
+                Export PDF
+              </button>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="report-card shadow-sm">
+              <div>
+                <div class="report-title">Payment History</div>
+                <p class="report-desc">Complete transaction history for analysis</p>
+              </div>
+              <button id="historyBtn" class="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-download" viewBox="0 0 16 16">
+                  <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                  <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+                </svg>
+                Export Excel
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
+    import { getFirestore, collection, getDocs, query, orderBy, where, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDZtGSfH-ugkWMeqtnrYy055cvugkJXbUM",
+      authDomain: "web-system-14f40.firebaseapp.com",
+      projectId: "web-system-14f40",
+      storageBucket: "web-system-14f40.appspot.com",
+      messagingSenderId: "537923893771",
+      appId: "1:537923893771:web:02d7b91c2a85c6ad8ba50e"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const welcomeText = document.getElementById("welcomeText");
+    const roleText = document.getElementById("roleText");
+    const miniAvatar = document.getElementById("miniAvatar");
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.href = "index.html";
+        return;
+      }
+
+      const userRef = doc(db, "users", user.uid);
+      const snap = await getDoc(userRef);
+
+      let name = "Cashier", role = "Cashier";
+      if (snap.exists()) {
+        name = snap.data().name || name;
+        role = snap.data().role || role;
+      }
+
+      welcomeText.textContent = `Welcome, ${name}`;
+      roleText.textContent = role;
+      miniAvatar.textContent = name.charAt(0).toUpperCase();
+    });
+
+
+const dailyBtn = document.getElementById("dailyBtn");
+const monthlyBtn = document.getElementById("monthlyBtn");
+const outstandingBtn = document.getElementById("outstandingBtn");
+const historyBtn = document.getElementById("historyBtn");
+
+const paymentsRef = collection(db, "payments");
+
+dailyBtn.addEventListener("click", async () => {
+  const today = new Date().toLocaleDateString("en-CA");
+
+  const q = query(paymentsRef, where("date", "==", today));
+  const snap = await getDocs(q);
+
+  const rows = [];
+  snap.forEach(doc => rows.push(doc.data()));
+
+  generatePDF("Daily Collection Report", rows);
+});
+
+monthlyBtn.addEventListener("click", async () => {
+  const now = new Date();
+  const month = (now.getMonth() + 1).toString().padStart(2, "0");
+  const year = now.getFullYear().toString();
+
+  const snap = await getDocs(paymentsRef);
+
+  const rows = snap.docs
+    .map(d => d.data())
+    .filter(x => {
+      if (!x.date) return false;
+      const [y, m] = x.date.split("-");
+      return y === year && m === month;
+    });
+
+  generateExcel("Monthly_Revenue_Report.xlsx", rows);
+});
+
+outstandingBtn.addEventListener("click", async () => {
+  const snap = await getDocs(paymentsRef);
+
+  const rows = snap.docs
+    .map(d => d.data())
+    .filter(x => x.status === "Pending");
+
+  generateOutstandingPDF("Outstanding Balance Report", rows);
+});
+
+function generateOutstandingPDF(title, data) {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: "pt", format: "letter" });
+
+  doc.setFontSize(18);
+  doc.setTextColor(30, 58, 138);
+  doc.text(title, 40, 40);
+
+  doc.setFontSize(11);
+  doc.setTextColor(80, 80, 80);
+  doc.text("Generated on: " + new Date().toLocaleString(), 40, 60);
+
+  let totalAmount = 0;
+  const tableData = data.map((item, index) => {
+    const amount = Number(item.amount || 0);
+    totalAmount += amount;
+    return [
+      index + 1,
+      item.studentName || "—",
+      amount.toFixed(2), 
+      item.status || "—",
+      item.date || "—"
+    ];
+  });
+
+  tableData.push([
+    { 
+        content: "TOTAL", 
+        colSpan: 2, 
+        styles: { 
+            halign: "left",
+            fontStyle: "bold" 
+        } 
+    },
+    totalAmount.toFixed(2), 
+    "",
+    ""
+  ]);
+
+  doc.autoTable({
+    startY: 80,
+    head: [["#", "Student Name", "Amount", "Status", "Date"]],
+    body: tableData,
+    styles: { fontSize: 10, cellPadding: 6, halign: "left" },
+    headStyles: {
+      fillColor: [30, 58, 138],
+      textColor: [255, 255, 255],
+      fontSize: 11,
+      fontStyle: "bold",
+      halign: "center"
+    },
+    alternateRowStyles: { fillColor: [245, 247, 255] },
+    columnStyles: {
+      0: { cellWidth: 30, halign: "center" },
+      1: { cellWidth: 220 },
+      2: { cellWidth: 100, halign: "right" },
+      3: { cellWidth: 100, halign: "center" },
+      4: { cellWidth: 100, halign: "center" }
+    },
+    didParseCell: function (data) {
+      if (data.section === 'head' && data.column.index === 2) {
+         data.cell.styles.halign = 'right';
+      }
+      
+      if (data.row.index === tableData.length - 1) {
+        data.cell.styles.fontStyle = "bold";
+        data.cell.styles.fillColor = [230, 230, 230]; 
+        
+        if (data.column.index === 2) {
+             data.cell.styles.halign = 'right';
+        }
+      }
+    },
+    tableWidth: 550
+  });
+
+  doc.save(`${title}.pdf`);
+}
+
+
+historyBtn.addEventListener("click", async () => {
+  const snap = await getDocs(paymentsRef);
+  const rows = snap.docs.map(d => d.data());
+
+  generateExcel("Payment_History.xlsx", rows);
+});
+
+
+
+    function generatePDF(title, data) {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({
+    unit: "pt",
+    format: "letter"
+  });
+
+  doc.setFontSize(18);
+  doc.setTextColor(30, 58, 138);
+  doc.text(title, 40, 40);
+
+  doc.setFontSize(11);
+  doc.setTextColor(80, 80, 80);
+  doc.text("Generated on: " + new Date().toLocaleString(), 40, 60);
+
+  let totalAmount = 0;
+  const tableData = data.map((item, index) => {
+    const amount = Number(item.amount || 0);
+    totalAmount += amount;
+    return [
+      index + 1,
+      item.studentName || "—",
+      amount.toFixed(2),
+      item.status || "—",
+      item.date || "—"
+    ];
+  });
+
+  tableData.push([
+    "",
+    { content: "TOTAL", styles: { halign: "left" } },
+    totalAmount.toFixed(2),
+    "",
+    ""
+  ]);
+
+  doc.autoTable({
+    startY: 80,
+    head: [["#", "Student Name", "Amount", "Status", "Date"]],
+    body: tableData,
+    styles: {
+      fontSize: 10,
+      cellPadding: 6,
+      halign: "left"
+    },
+    headStyles: {
+      fillColor: [30, 58, 138],
+      textColor: [255, 255, 255],
+      fontSize: 11,
+      fontStyle: "bold",
+      halign: "center"
+    },
+    alternateRowStyles: {
+      fillColor: [245, 247, 255]
+    },
+    columnStyles: {
+      0: { cellWidth: 30, halign: "center" },
+      1: { cellWidth: 220 },
+      2: { cellWidth: 100, halign: "right" },
+      3: { cellWidth: 100, halign: "center" },
+      4: { cellWidth: 100, halign: "center" }
+    },
+    didParseCell: function (data) {
+      if (data.section === 'head' && data.column.index === 2) {
+         data.cell.styles.halign = 'right';
+      }
+      
+      if (data.row.index === tableData.length - 1) {
+        data.cell.styles.fontStyle = "bold";
+        data.cell.styles.fillColor = [230, 230, 230];
+      }
+    },
+    tableWidth: 550
+  });
+
+  doc.save(`${title}.pdf`);
+}
+
+
+
+
+
+   function generateExcel(filename, data) {
+  if (!data || data.length === 0) {
+    alert("No data to export!");
+    return;
+  }
+
+  const ws_data = [
+    ["#", "Student Name", "Amount", "Status", "Date"]
+  ];
+
+  let totalAmount = 0;
+
+  data.forEach((item, index) => {
+    const amount = Number(item.amount || 0);
+    totalAmount += amount;
+    ws_data.push([
+      index + 1,
+      item.studentName || "—",
+      amount.toFixed(2),
+      item.status || "—",
+      item.date || "—"
+    ]);
+  });
+
+  ws_data.push(["", "TOTAL", totalAmount.toFixed(2), "", ""]);
+
+  const ws = XLSX.utils.aoa_to_sheet(ws_data);
+
+  ws['!cols'] = [
+    { wch: 5 },  
+    { wch: 30 }, 
+    { wch: 15 }, 
+    { wch: 15 }, 
+    { wch: 15 }  
+  ];
+
+
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, "Report");
+
+  XLSX.writeFile(wb, filename);
+}
+
+
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await signOut(auth);
+      window.location.href = "index.html";
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

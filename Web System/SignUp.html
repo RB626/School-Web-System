@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School Management Platform</title>
+
+  <link 
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" 
+    rel="stylesheet" 
+  />
+
+  <link 
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" 
+    rel="stylesheet" 
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <section class="signup-container">
+    <div class="signup-card">
+      <img src="Photos/SSU LOGO.webp" alt="School Logo">
+      <h3>Create Account</h3>
+      <p>Fill in the details to get started</p>
+
+      <form id="signupForm">
+        <div class="mb-3">
+          <input 
+            type="text" 
+            id="name" 
+            class="form-control" 
+            placeholder="Full Name" 
+            required 
+          />
+        </div>
+
+        <div class="mb-3">
+          <input 
+            type="email" 
+            id="email" 
+            class="form-control" 
+            placeholder="Email Address" 
+            required 
+          />
+        </div>
+
+        <div class="mb-3">
+          <input 
+            type="password" 
+            id="password" 
+            class="form-control" 
+            placeholder="Create a strong password" 
+            required 
+          />
+        </div>
+
+        <div class="mb-3">
+          <input 
+            type="password" 
+            id="confirm" 
+            class="form-control" 
+            placeholder="Re-enter your password" 
+            required 
+          />
+        </div>
+
+        <div class="mb-3">
+          <select id="role" class="form-select" required>
+            <option value="">Select your role</option>
+            <option>Teacher</option>
+            <option>Registrar</option>
+            <option>Cashier</option>
+          </select>
+        </div>
+
+        <button 
+          type="submit" 
+          class="btn w-100" 
+          style="background-color:#1E3A8A; color:white;"
+        >
+          Create Account
+        </button>
+
+        <p class="text-center mt-3">
+          Already have an account? 
+          <a href="index.html">Sign In</a>
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <script type="module">
+    import { initializeApp } 
+      from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword } 
+      from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
+    import { getFirestore, doc, setDoc } 
+      from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDZtGSfH-ugkWMeqtnrYy055cvugkJXbUM",
+      authDomain: "web-system-14f40.firebaseapp.com",
+      projectId: "web-system-14f40",
+      storageBucket: "web-system-14f40.appspot.com",
+      messagingSenderId: "537923893771",
+      appId: "1:537923893771:web:02d7b91c2a85c6ad8ba50e",
+      measurementId: "G-PR80FMWD7Y"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    document.getElementById("signupForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const confirm = document.getElementById("confirm").value;
+      const role = document.getElementById("role").value;
+
+      if (password !== confirm) {
+        alert("Passwords do not match!");
+        return;
+      }
+
+      try {
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+
+        await setDoc(doc(db, "users", user.uid), {
+          name: name,
+          email: email,
+          role: role,
+          createdAt: new Date()
+        });
+
+        alert("✅ Account created successfully!");
+        window.location.href = "index.html";
+      } catch (error) {
+        alert("❌ Error: " + error.message);
+        console.error(error);
+      }
+    });
+  </script>
+
+  <script 
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+</body>
+</html>
